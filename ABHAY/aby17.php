@@ -1,0 +1,94 @@
+<html>
+<head>
+    <title>Book Details</title>
+</head>
+<body>
+
+<h2>Enter Book Information</h2>
+
+<form method="POST" action="">
+
+    Book Number:
+    <input type="number" name="book_no" required>
+    <br><br>
+
+    Title:
+    <input type="text" name="title" required>
+    <br><br>
+
+    Edition:
+    <input type="text" name="edition" required>
+    <br><br>
+
+    Publisher:
+    <input type="text" name="publisher" required>
+    <br><br>
+
+    <input type="submit" name="submit" value="Save Book">
+
+</form>
+
+<?php
+
+$conn = mysqli_connect("localhost", "root", "", "library");
+
+if (!$conn) {
+    die("Connection failed");
+}
+
+if (isset($_POST['submit'])) {
+
+    $book_no = $_POST['book_no'];
+    $title = $_POST['title'];
+    $edition = $_POST['edition'];
+    $publisher = $_POST['publisher'];
+
+    $sql = "INSERT INTO book_details
+    VALUES ('$book_no', '$title', '$edition', '$publisher')";
+
+    if (mysqli_query($conn, $sql)) {
+        echo "Book details inserted successfully!";
+    }
+    else {
+        echo "Error inserting book details";
+    }
+}
+
+?>
+
+<h2>All Book Details</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Book Number</th>
+    <th>Title</th>
+    <th>Edition</th>
+    <th>Publisher</th>
+</tr>
+
+<?php
+
+$sql = "SELECT * FROM book_details";
+
+$result = mysqli_query($conn, $sql);
+
+while ($row = mysqli_fetch_assoc($result)) {
+
+?>
+
+<tr>
+    <td><?php echo $row['book_no']; ?></td>
+    <td><?php echo $row['title']; ?></td>
+    <td><?php echo $row['edition']; ?></td>
+    <td><?php echo $row['publisher']; ?></td>
+</tr>
+
+<?php
+}
+?>
+
+</table>
+
+</body>
+</html>
