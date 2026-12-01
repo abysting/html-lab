@@ -1,0 +1,18 @@
+
+.class-selector {
+    color: white;
+    background-color: #4caf50;
+    padding: 8px;
+}
+
+#id-selector {
+    color: orange;
+    background-color: #ffc107;
+    padding: 8px;
+}
+
+p {
+    color: purple;
+    background-color: #e0e0e0;
+    padding: 8px;
+}
